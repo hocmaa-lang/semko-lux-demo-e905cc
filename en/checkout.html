@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-base="../" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#141210">
+<title>Checkout · SEMKO (design demo)</title>
+<link rel="alternate" hreflang="he" href="../checkout.html">
+<link rel="alternate" hreflang="en" href="../en/checkout.html">
+<link rel="alternate" hreflang="ar" href="../ar/checkout.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lux.css">
+</head>
+<body class="co-page">
+<header class="cohdr" id="cohdr"><a class="logo" href="index.html">SEMKO</a></header>
+<main class="co" id="co">
+<button class="otog" id="otog" aria-expanded="false" aria-controls="osum"><span>Show order summary</span><b data-o="tot"></b></button>
+<div class="co-in">
+<section class="cmain">
+<form id="cof" novalidate>
+<ol class="crumbs"><li><a href="index.html" onclick="event.preventDefault();LUX.open()">Cart</a></li><li aria-current="step">Information</li><li>Shipping</li><li>Payment</li></ol>
+<div class="xp"><div class="xh">Express checkout</div><div class="xb"><span class="xbtn ap">Apple&nbsp;Pay</span><span class="xbtn gp">Google&nbsp;Pay</span><span class="xbtn bit">bit</span></div><div class="xn">[confirm which methods are active in PayPlus]</div><div class="orl"><span>OR</span></div></div>
+<h2>Contact</h2>
+<div class="fl"><input id="cem" name="cem" type="text" placeholder=" " required autocomplete="email" dir="ltr"><label for="cem">Email or mobile phone number</label><small class="em">Required</small></div>
+<label class="chk"><input type="checkbox" checked> Email me with news and offers</label>
+<h2>Delivery</h2>
+<div class="fl sel"><select id="cct" aria-label="Country / Region"><option>Israel</option></select><label for="cct">Country / Region</label></div>
+<div class="row2"><div class="fl half"><input id="cfn" name="cfn" type="text" placeholder=" " required autocomplete="given-name"><label for="cfn">First name</label><small class="em">Required</small></div><div class="fl half"><input id="cln" name="cln" type="text" placeholder=" " required autocomplete="family-name"><label for="cln">Last name</label><small class="em">Required</small></div></div>
+
+<div class="fl"><input id="cad" name="cad" type="text" placeholder=" " required autocomplete="address-line1"><label for="cad">Address (street and number)</label><small class="em">Required</small></div>
+<div class="fl"><input id="cap" name="cap" type="text" placeholder=" " autocomplete="address-line2"><label for="cap">Apartment, floor, entrance (optional)</label></div>
+<div class="row2"><div class="fl half"><input id="cci" name="cci" type="text" placeholder=" " required autocomplete="address-level2"><label for="cci">City</label><small class="em">Required</small></div><div class="fl half"><input id="czp" name="czp" type="text" placeholder=" " autocomplete="postal-code" dir="ltr"><label for="czp">Postal code (optional)</label></div></div>
+<div class="fl"><input id="cph" name="cph" type="tel" placeholder=" " required autocomplete="tel" dir="ltr"><label for="cph">Mobile phone for the courier</label><small class="em">Required</small></div>
+<h2>Shipping method</h2>
+<label class="radio on"><input type="radio" name="sm" checked><span><b>HFD courier to your door</b><small>Ships in 0–2 business days · arrives in 1–4 business days</small></span><b data-o="ship"></b></label>
+<h2>Payment</h2>
+<p class="sub">All transactions are secure and encrypted.</p>
+<div class="paybox"><label class="radio on"><input type="radio" name="pm" checked><span><b>Credit card</b></span><span class="cards"><i>VISA</i><i>MC</i><i>AMEX</i><i>ISRACARD</i></span></label><div class="pdemo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>No card details in the demo. On the live site, the secure PayPlus card form opens here.</span></div></div>
+<button class="pill full paynow" type="submit">Pay now · <span data-o="tot"></span></button>
+<nav class="pol"><a href="#">Refund policy</a><a href="#">Shipping</a><a href="#">Privacy</a><a href="#">Terms</a></nav>
+</form>
+<div class="cempty"><p>Your cart is empty. Add a soap to see checkout.</p><a class="pill" href="index.html#shop">Back to the shop</a></div>
+<div class="thanks" aria-live="polite">
+<div class="tk">✓</div>
+<div class="eyebrow">Order number <span id="tn"></span></div>
+<h2>Thank you! Your order is confirmed</h2>
+<p>Demo only: no charge was made and no order was placed. On the live site, an order confirmation is sent.</p>
+<div class="tgift"><img src="../img/sample.jpg" alt=""><span>Your sample ships with the order</span></div>
+<div class="ttot"><span>Total paid</span><b id="tt"></b></div>
+<a class="pill" href="index.html">Continue shopping</a>
+</div>
+</section>
+<aside class="osum" id="osum" aria-label="Order summary">
+<h2 class="sr">Order summary</h2>
+<div id="oitems"></div>
+<div class="code"><div class="fl"><input id="ccode" placeholder=" " dir="ltr"><label for="ccode">Discount code</label></div><button type="button" class="pill ghost" id="capply">Apply</button></div>
+<div class="orow"><span>Subtotal</span><b data-o="sub"></b></div>
+<div class="orow"><span>Shipping</span><b data-o="ship"></b></div>
+<div class="orow tot"><span>Total<small>Including VAT</small></span><b><small>ILS</small> <span data-o="tot"></span></b></div>
+<div class="osave">Total savings <b data-o="sv"></b></div>
+<div class="ogift">A free black soap sample was added to your order</div>
+</aside>
+</div>
+</main>
+<script src="../lux.js"></script>
+</body>
+</html>

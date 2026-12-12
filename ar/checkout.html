@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-base="../" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#141210">
+<title>الدفع · SEMKO (نموذج تصميم)</title>
+<link rel="alternate" hreflang="he" href="../checkout.html">
+<link rel="alternate" hreflang="en" href="../en/checkout.html">
+<link rel="alternate" hreflang="ar" href="../ar/checkout.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lux.css">
+</head>
+<body class="co-page">
+<header class="cohdr" id="cohdr"><a class="logo" href="index.html">SEMKO</a></header>
+<main class="co" id="co">
+<button class="otog" id="otog" aria-expanded="false" aria-controls="osum"><span>عرض ملخص الطلب</span><b data-o="tot"></b></button>
+<div class="co-in">
+<section class="cmain">
+<form id="cof" novalidate>
+<ol class="crumbs"><li><a href="index.html" onclick="event.preventDefault();LUX.open()">السلة</a></li><li aria-current="step">المعلومات</li><li>الشحن</li><li>الدفع</li></ol>
+<div class="xp"><div class="xh">دفع سريع</div><div class="xb"><span class="xbtn ap">Apple&nbsp;Pay</span><span class="xbtn gp">Google&nbsp;Pay</span><span class="xbtn bit">bit</span></div><div class="xn">[للتأكيد: أي وسائل دفع مفعّلة في PayPlus]</div><div class="orl"><span>أو</span></div></div>
+<h2>معلومات الاتصال</h2>
+<div class="fl"><input id="cem" name="cem" type="text" placeholder=" " required autocomplete="email" dir="ltr"><label for="cem">البريد الإلكتروني أو رقم الهاتف</label><small class="em">حقل إلزامي</small></div>
+<label class="chk"><input type="checkbox" checked> أرسلوا لي العروض والأخبار عبر البريد</label>
+<h2>التوصيل</h2>
+<div class="fl sel"><select id="cct" aria-label="الدولة / المنطقة"><option>إسرائيل</option></select><label for="cct">الدولة / المنطقة</label></div>
+<div class="row2"><div class="fl half"><input id="cfn" name="cfn" type="text" placeholder=" " required autocomplete="given-name"><label for="cfn">الاسم الشخصي</label><small class="em">حقل إلزامي</small></div><div class="fl half"><input id="cln" name="cln" type="text" placeholder=" " required autocomplete="family-name"><label for="cln">اسم العائلة</label><small class="em">حقل إلزامي</small></div></div>
+<p class="hint">يُفضّل كتابة الاسم بالعبرية أو بالإنجليزية ليصل بشكل صحيح إلى شركة التوصيل.</p>
+<div class="fl"><input id="cad" name="cad" type="text" placeholder=" " required autocomplete="address-line1"><label for="cad">العنوان (الشارع ورقم البيت)</label><small class="em">حقل إلزامي</small></div>
+<div class="fl"><input id="cap" name="cap" type="text" placeholder=" " autocomplete="address-line2"><label for="cap">شقة، طابق، مدخل (اختياري)</label></div>
+<div class="row2"><div class="fl half"><input id="cci" name="cci" type="text" placeholder=" " required autocomplete="address-level2"><label for="cci">المدينة</label><small class="em">حقل إلزامي</small></div><div class="fl half"><input id="czp" name="czp" type="text" placeholder=" " autocomplete="postal-code" dir="ltr"><label for="czp">الرمز البريدي (اختياري)</label></div></div>
+<div class="fl"><input id="cph" name="cph" type="tel" placeholder=" " required autocomplete="tel" dir="ltr"><label for="cph">رقم الهاتف لمندوب التوصيل</label><small class="em">حقل إلزامي</small></div>
+<h2>طريقة الشحن</h2>
+<label class="radio on"><input type="radio" name="sm" checked><span><b>مندوب HFD حتى باب البيت</b><small>يُشحن خلال 0–2 يوم عمل · يصل خلال 1–4 أيام عمل</small></span><b data-o="ship"></b></label>
+<h2>الدفع</h2>
+<p class="sub">جميع المعاملات آمنة ومشفّرة.</p>
+<div class="paybox"><label class="radio on"><input type="radio" name="pm" checked><span><b>بطاقة ائتمان</b></span><span class="cards"><i>VISA</i><i>MC</i><i>AMEX</i><i>ISRACARD</i></span></label><div class="pdemo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>لا تُدخَل بيانات بطاقة في النموذج التجريبي. في الموقع الفعلي يظهر هنا نموذج البطاقة الآمن من PayPlus.</span></div></div>
+<button class="pill full paynow" type="submit">ادفعي الآن · <span data-o="tot"></span></button>
+<nav class="pol"><a href="#">سياسة الإرجاع</a><a href="#">الشحن</a><a href="#">الخصوصية</a><a href="#">الشروط</a></nav>
+</form>
+<div class="cempty"><p>السلة فارغة. أضيفي صابونًا لرؤية صفحة الدفع.</p><a class="pill" href="index.html#shop">العودة إلى المتجر</a></div>
+<div class="thanks" aria-live="polite">
+<div class="tk">✓</div>
+<div class="eyebrow">رقم الطلب <span id="tn"></span></div>
+<h2>شكرًا! تم استلام طلبك</h2>
+<p>هذا نموذج فقط: لم يتم أي خصم ولم يُرسل أي طلب. في الموقع الفعلي يُرسَل تأكيد للطلب.</p>
+<div class="tgift"><img src="../img/sample.jpg" alt=""><span>العيّنة تُشحن مع طلبك</span></div>
+<div class="ttot"><span>المبلغ المدفوع</span><b id="tt"></b></div>
+<a class="pill" href="index.html">متابعة التسوق</a>
+</div>
+</section>
+<aside class="osum" id="osum" aria-label="ملخص الطلب">
+<h2 class="sr">ملخص الطلب</h2>
+<div id="oitems"></div>
+<div class="code"><div class="fl"><input id="ccode" placeholder=" " dir="ltr"><label for="ccode">كود الخصم</label></div><button type="button" class="pill ghost" id="capply">تطبيق</button></div>
+<div class="orow"><span>المجموع الفرعي</span><b data-o="sub"></b></div>
+<div class="orow"><span>الشحن</span><b data-o="ship"></b></div>
+<div class="orow tot"><span>المجموع<small>شامل ضريبة القيمة المضافة</small></span><b><small>ILS</small> <span data-o="tot"></span></b></div>
+<div class="osave">إجمالي التوفير <b data-o="sv"></b></div>
+<div class="ogift">أُضيفت عيّنة صابون أسود هدية إلى طلبك</div>
+</aside>
+</div>
+</main>
+<script src="../lux.js"></script>
+</body>
+</html>
