@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>SEMKO · מוצר (דמו עיצוב)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lux.css">
+</head>
+<body>
+<div id="hdr"></div>
+<main>
+<section class="ptop" id="ptop">
+<div class="wrap">
+<div class="crumb"><a href="index.html">בית</a> / <a href="index.html#shop">הסבונים</a> / <span id="cr"></span></div>
+<div class="pdp">
+<div class="gal"><div class="thumbs" id="th"></div><div class="stage"><img id="st" src="" alt=""></div></div>
+<div class="info">
+<div class="need"><span class="dot" id="dt"></span><span id="nd"></span></div>
+<h1 id="nm"></h1>
+<div class="rating"><span style="letter-spacing:3px">★★★★★</span><span style="font-size:12px;border:1px dashed currentColor;padding:2px 10px;border-radius:999px;opacity:.8">דירוג אמיתי מ-Judge.me</span></div>
+<p class="lead" id="ld"></p>
+<div class="bp"><b id="sp"></b><s id="op"></s><span class="tg">20% דצמבר</span></div>
+<div class="packs" role="radiogroup" aria-label="אריזה">
+<button class="pk on" data-m="1" role="radio" aria-checked="true"><b>סבון אחד</b><span id="p1"></span></button>
+<button class="pk" data-m="2" role="radio" aria-checked="false"><b>זוג</b><span id="p2"></span></button>
+</div>
+<div class="buy"><div class="qty"><button id="qm" aria-label="פחות">−</button><span id="qv">1</span><button id="qp" aria-label="יותר">+</button></div><button class="pill" id="atc">הוספה לסל</button></div>
+<div class="assure"><div>משלוח HFD · 1–4 ימים</div><div>נבדק דרמטולוגית</div><div>תשלום מאובטח</div></div>
+<div class="acc">
+<details open><summary>איך משתמשים</summary><p>מרטיבים את הסבון ואת העור במים פושרים, מקציפים בין הידיים ומעסים בתנועות סיבוביות. שוטפים היטב ומייבשים בטפיחות.</p></details>
+<details><summary>רכיבים</summary><p id="ig"></p></details>
+<details><summary>משלוחים והחזרות</summary><p>משלוח HFD עד הבית, ₪35, 1–4 ימי עסקים. [מדיניות החזרה: לאשר]</p></details>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+<div class="bundle rv" id="bd"></div>
+</div></section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+<div class="head"><h2>למה תאהבי אותו</h2></div>
+<div class="bens rv" id="bn"></div>
+</div></section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap">
+<div class="how rv"><img id="hi" loading="lazy" src="" alt=""><div class="t"><h2>איך משתמשים</h2>
+<div class="s"><b>1</b><span>מרטיבים את הסבון ואת העור במים פושרים.</span></div>
+<div class="s"><b>2</b><span>מקציפים בין הידיים ומעסים בתנועות סיבוביות.</span></div>
+<div class="s"><b>3</b><span>שוטפים היטב, ומניחים את הסבון על סבונייה מנקזת.</span></div></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="head"><h2>עוד מהקולקציה</h2><a class="lnk" href="index.html#shop">לכל הסבונים</a></div>
+<div class="grid" id="more" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
+</div></section>
+</main>
+<div class="satc" id="satc" aria-hidden="true"><img id="si" src="" alt=""><div class="n"><b id="sn"></b><span id="ss"></span></div><button class="pill" id="satcb" tabindex="-1">הוספה לסל</button></div>
+<div id="ft"></div>
+<script src="lux.js"></script>
+<script>
+(function(){
+var L=window.LUX,k=new URLSearchParams(location.search).get('p');if(!L.P[k])k='black';var p=L.P[k];
+function $(i){return document.getElementById(i)}function t(i,v){$(i).textContent=v}
+document.title='SEMKO · '+p.name+' (דמו עיצוב)';
+var top=$('ptop');top.style.setProperty('--tint',p.tint);top.style.setProperty('--tfg',p.tfg);if(p.dark)top.classList.add('dk');
+document.querySelector('meta[name=viewport]');var tc=document.createElement('meta');tc.name='theme-color';tc.content=p.tint;document.head.appendChild(tc);
+t('cr',p.name);t('nd',p.need);t('nm',p.name);t('ld',p.lead);t('sp','₪'+p.sale);t('op','₪'+p.price);t('p1','₪'+p.sale);t('p2','₪'+(p.sale*2)+' · [מחיר זוג לאשר]');
+t('ig',(p.ing?p.ing+' ':'')+'[רשימת רכיבים מלאה מהאריזה]');$('dt').style.background=p.dot;
+t('sn',p.name);t('ss','₪'+p.sale);$('si').src=L.IMG+p.imgs[0];
+var st=$('st');function show(i){st.style.opacity=0;setTimeout(function(){st.src=L.IMG+p.imgs[i];st.alt=p.name+' · תמונה '+(i+1);st.style.opacity=1},150);[].forEach.call(document.querySelectorAll('#th button'),function(b,j){b.classList.toggle('on',i===j)})}
+$('th').innerHTML=p.imgs.map(function(f,i){return '<button aria-label="תמונה '+(i+1)+'"><img src="'+L.IMG+f+'" alt=""></button>'}).join('');
+[].forEach.call(document.querySelectorAll('#th button'),function(b,i){b.onclick=function(){show(i)}});st.src=L.IMG+p.imgs[0];st.alt=p.name;document.querySelector('#th button').classList.add('on');
+$('hi').src=L.IMG+p.imgs[p.imgs.length>1?1:0];$('hi').alt=p.name;
+$('bn').innerHTML=p.ben.map(function(b){return '<div><h3>'+b[0]+'</h3><p>'+b[1]+'</p></div>'}).join('');
+var q=L.P[p.pair];
+$('bd').innerHTML='<div class="imgs"><img src="'+L.IMG+p.imgs[0]+'" alt="" style="background:'+p.card+'"><img src="'+L.IMG+q.imgs[0]+'" alt="" style="background:'+q.card+'"></div><div><div class="eyebrow">שגרה מומלצת</div><h3>'+p.name+' + '+q.name+'</h3><p>'+p.short+', ו'+q.short+'. ₪'+(p.sale+q.sale)+' לשניהם.</p></div><button class="pill" id="bdb">הוספת שניהם לסל</button>';
+$('bdb').onclick=function(){L.add(k,1,1);L.add(p.pair,1,1);L.open()};
+$('more').innerHTML=L.ORDER.filter(function(x){return x!==k}).map(L.card).join('');
+var qty=1,m=1;$('qm').onclick=function(){if(qty>1)t('qv',--qty)};$('qp').onclick=function(){t('qv',++qty)};
+[].forEach.call(document.querySelectorAll('.pk'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.pk'),function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});m=+b.dataset.m}});
+$('atc').onclick=function(){L.add(k,qty*m,1);L.open()};$('satcb').onclick=function(){L.add(k,1,1);L.open()};
+var sa=$('satc');if('IntersectionObserver' in window)new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;sa.classList.toggle('on',on);sa.setAttribute('aria-hidden',!on);$('satcb').tabIndex=on?0:-1}).observe($('atc'));
+})();
+</script>
+</body>
+</html>
