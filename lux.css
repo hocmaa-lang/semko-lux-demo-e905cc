@@ -276,3 +276,36 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.02}
  .panel:not(.open) .n{font-size:30px}
 }
 @media (max-width:900px){.flag{bottom:8px;left:8px;font-size:10px;padding:4px 8px;opacity:.85}}
+/* december promo */
+.announce [data-cd]{font-variant-numeric:tabular-nums;color:var(--gold)}
+.promo{background:linear-gradient(90deg,#1E1A15,#2B231A);color:var(--bone);border-top:1px solid #3A3127}
+.promo-in{display:grid;grid-template-columns:auto 1.4fr auto;gap:clamp(20px,4vw,56px);align-items:center;padding-top:28px;padding-bottom:28px}
+.promo-art{position:relative;width:150px;height:110px;background:#F5F1EA;border-radius:999px 999px 14px 14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.promo-art img{width:86%;mix-blend-mode:multiply}
+.gift-tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:var(--brass);color:#fff;font-size:11px;padding:3px 10px;border-radius:999px;letter-spacing:.06em}
+.promo .eyebrow{color:var(--gold)}
+.promo h2{font-size:clamp(26px,2.6vw,40px);line-height:1.15;margin-top:8px}
+.promo h2 em{font-style:normal;color:var(--gold)}
+.promo p{margin:8px 0 0;color:#CFC7BA;font-size:15px}
+.promo-c{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.cdbig{display:flex;gap:8px;direction:rtl}
+.cdbig span{min-width:62px;text-align:center;border:1px solid rgba(217,194,154,.35);border-radius:12px;padding:8px 4px}
+.cdbig b{display:block;font-family:var(--serif);font-weight:400;font-size:28px;font-variant-numeric:tabular-nums}
+.cdbig small{font-size:11px;color:#CFC7BA}
+.giftcard{display:flex;gap:14px;align-items:center;border:1px dashed currentColor;border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.22)}
+.ptop.dk .giftcard{background:rgba(255,255,255,.06)}
+.giftcard img{width:64px;height:48px;object-fit:contain;background:#F5F1EA;border-radius:10px;padding:4px;mix-blend-mode:normal}
+.giftcard b{display:block;font-weight:500}
+.giftcard span{font-size:13px;opacity:.85}
+.giftcard [data-cd]{font-variant-numeric:tabular-nums;font-weight:500}
+.ln.gift img{object-fit:contain;background:#FBF9F5;border:1px solid var(--line);padding:6px}
+.ln .gm{font-size:12px;color:var(--brass);margin-top:4px}
+.ln.gift .lp{color:var(--brass)}
+.drawer .save{font-size:15px;color:var(--brass)}
+.pc .badge{font-size:11px}
+@media (max-width:900px){
+ .promo-in{grid-template-columns:auto 1fr;padding-top:22px;padding-bottom:24px}
+ .promo-art{width:96px;height:76px}
+ .promo-c{grid-column:1/-1}
+ .cdbig span{flex:1;min-width:0}
+}

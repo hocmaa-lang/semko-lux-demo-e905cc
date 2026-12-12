@@ -26,22 +26,22 @@ var SV={bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M
 
 /* header / footer */
 var h=$('#hdr');
-if(h)h.outerHTML='<div class="announce">מבצע דצמבר: <b>20% על כל הסבונים</b> עד 31.12 · משלוח HFD עד הבית</div><header class="hdr"><div class="wrap">'+
+if(h)h.outerHTML='<div class="announce">מבצע דצמבר: <b>20% הנחה + דוגמית סבון שחור מתנה</b> בכל הזמנה · נגמר בעוד <span data-cd></span></div><header class="hdr"><div class="wrap">'+
  '<div style="display:flex;align-items:center;gap:4px"><button class="ib menu" aria-label="תפריט" aria-expanded="false">'+SV.menu+'</button><nav class="nav" aria-label="ראשי"><a href="index.html#shop">הסבונים</a><a href="index.html#colors">לפי צורך</a><a href="index.html#ritual">בניית שגרה</a><a href="index.html#story">הסיפור</a><a href="index.html#faq">שאלות</a></nav></div>'+
  '<a class="logo" href="index.html">SEMKO</a><div class="tools"><button class="ib" aria-label="חיפוש">'+SV.search+'</button><button class="ib open-cart" aria-label="סל קניות">'+SV.bag+'<span class="cc"></span></button></div></div></header>';
 var f=$('#ft');
 if(f)f.outerHTML='<footer class="ft"><div class="wrap"><div class="cols"><div class="nl"><h3>10% על ההזמנה הראשונה</h3><form class="news" onsubmit="event.preventDefault();LUX.toast(\'תודה! זה דמו, ההרשמה לא נשמרה\')"><label for="em" class="sr">אימייל</label><input id="em" type="email" required placeholder="האימייל שלך"><button class="pill light">הצטרפות</button></form></div>'+
  '<div><h4>הסבונים</h4>'+ORDER.map(function(k){return '<a href="product.html?p='+k+'">'+P[k].name+'</a>'}).join('')+'</div><div><h4>שירות</h4><a href="index.html#faq">שאלות נפוצות</a><a href="#">משלוחים והחזרות</a><a href="#">וואטסאפ</a><a href="#">הצהרת נגישות</a></div></div>'+
  '<div class="giant" aria-hidden="true">SEMKO</div><div class="legal"><span>© 2026 SEMKO · סבונים טבעיים בעבודת יד</span><span>תקנון · פרטיות · נגישות</span></div></div></footer>';
-document.body.insertAdjacentHTML('beforeend','<div class="flag">דמו עיצוב · לא האתר החי</div><div class="scrim"></div><aside class="drawer" aria-label="סל קניות"><header><h3>הסל שלך</h3><button class="ib close-cart" aria-label="סגירה">'+SV.x+'</button></header><div class="shipbar">משלוח HFD עד הבית · ₪35 · 1–4 ימי עסקים</div><div class="lines"></div><div class="upsell" id="ups"></div><footer><div class="sum"><span>סה״כ ביניים</span><b class="total">₪0</b></div><button class="pill full" onclick="LUX.toast(\'בדמו אין קופה. באתר האמיתי: מעבר לתשלום מאובטח\')">לתשלום מאובטח</button><div class="fine">כרטיס אשראי · Bit · Apple Pay · Google Pay [לאשר]</div></footer></aside><div class="toast" role="status"></div>');
+document.body.insertAdjacentHTML('beforeend','<div class="flag">דמו עיצוב · לא האתר החי</div><div class="scrim"></div><aside class="drawer" aria-label="סל קניות"><header><h3>הסל שלך</h3><button class="ib close-cart" aria-label="סגירה">'+SV.x+'</button></header><div class="shipbar">משלוח HFD עד הבית · ₪35 · 1–4 ימי עסקים</div><div class="lines"></div><div class="upsell" id="ups"></div><footer><div class="sum save"><span>חסכת במבצע דצמבר</span><b class="saved">₪0</b></div><div class="sum"><span>סה״כ ביניים</span><b class="total">₪0</b></div><button class="pill full" onclick="LUX.toast(\'בדמו אין קופה. באתר האמיתי: מעבר לתשלום מאובטח\')">לתשלום מאובטח</button><div class="fine">כרטיס אשראי · Bit · Apple Pay · Google Pay [לאשר]</div></footer></aside><div class="toast" role="status"></div>');
 var hdr=$('.hdr');addEventListener('scroll',function(){hdr.classList.toggle('sc',scrollY>8)},{passive:true});
 var mb=$('.menu');mb.onclick=function(){var o=$('.nav').classList.toggle('open');mb.setAttribute('aria-expanded',o)};$$('.nav a').forEach(function(a){a.addEventListener('click',function(){$('.nav').classList.remove('open')})});
 
 /* cart */
 var cart=[];try{cart=JSON.parse(localStorage.getItem('semkoLux')||'[]')}catch(e){}
 function save(){try{localStorage.setItem('semkoLux',JSON.stringify(cart))}catch(e){}render()}
-function render(){var n=0,t=0;cart.forEach(function(l){n+=l.q;t+=l.q*P[l.k].sale});var c=$('.cc');c.textContent=n;c.classList.toggle('on',n>0);$('.total').textContent=ils(t);
- $('.lines').innerHTML=cart.length?cart.map(function(l,i){var p=P[l.k];return '<div class="ln"><img src="'+IMG+p.imgs[0]+'" alt=""><div><div class="nm">'+p.name+'</div><div class="mq"><button data-d="-1" data-i="'+i+'" aria-label="פחות">−</button><span>'+l.q+'</span><button data-d="1" data-i="'+i+'" aria-label="יותר">+</button></div><button class="rm" data-i="'+i+'">הסרה</button></div><div class="lp">'+ils(l.q*p.sale)+'</div></div>'}).join('')
+function render(){var n=0,t=0;cart.forEach(function(l){n+=l.q;t+=l.q*P[l.k].sale});var sv=0;cart.forEach(function(l){sv+=l.q*(P[l.k].price-P[l.k].sale)});$('.saved').textContent=ils(sv);$('.save').style.display=cart.length?'flex':'none';var c=$('.cc');c.textContent=n;c.classList.toggle('on',n>0);$('.total').textContent=ils(t);
+ $('.lines').innerHTML=cart.length?cart.map(function(l,i){var p=P[l.k];return '<div class="ln"><img src="'+IMG+p.imgs[0]+'" alt=""><div><div class="nm">'+p.name+'</div><div class="mq"><button data-d="-1" data-i="'+i+'" aria-label="פחות">−</button><span>'+l.q+'</span><button data-d="1" data-i="'+i+'" aria-label="יותר">+</button></div><button class="rm" data-i="'+i+'">הסרה</button></div><div class="lp">'+ils(l.q*p.sale)+'</div></div>'}).join('')+'<div class="ln gift"><img src="'+IMG+'sample.jpg" alt=""><div><div class="nm">דוגמית סבון שחור</div><div class="gm">מתנת דצמבר · נוספת אוטומטית</div></div><div class="lp">מתנה</div></div>'
  :'<div class="empty">הסל עדיין ריק<a class="pill ghost close-cart" href="index.html#shop">לכל הסבונים</a></div>';
  var have=cart.map(function(l){return l.k}),u=ORDER.filter(function(k){return have.indexOf(k)<0}),pick=cart.length?(have.indexOf(P[have[0]].pair)<0?P[have[0]].pair:u[0]):null;
  $('#ups').style.display=pick?'flex':'none';
@@ -61,7 +61,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape')closeCart()});
 render();
 
 /* product card */
-function card(k){var p=P[k];return '<div class="pc"><a class="art'+(p.mul?' mul':'')+'" href="product.html?p='+k+'" style="background:'+p.card+'" aria-label="'+p.name+'"><img class="a" loading="lazy" src="'+IMG+p.imgs[0]+'" alt="'+p.name+'"><img class="b" loading="lazy" src="'+IMG+p.imgs[1]+'" alt=""><span class="badge">20%−</span></a>'+
+function card(k){var p=P[k];return '<div class="pc"><a class="art'+(p.mul?' mul':'')+'" href="product.html?p='+k+'" style="background:'+p.card+'" aria-label="'+p.name+'"><img class="a" loading="lazy" src="'+IMG+p.imgs[0]+'" alt="'+p.name+'"><img class="b" loading="lazy" src="'+IMG+p.imgs[1]+'" alt=""><span class="badge">20%− + מתנה</span></a>'+
  '<div class="need"><span class="dot" style="background:'+p.dot+'"></span>'+p.need+'</div><h3><a href="product.html?p='+k+'">'+p.name+'</a></h3><div class="row"><div class="pr"><b>'+ils(p.sale)+'</b><s>'+ils(p.price)+'</s></div><button class="add" data-k="'+k+'">+ לסל</button></div></div>'}
 L.card=card;
 $$('[data-cards]').forEach(function(el){var ks=el.dataset.cards==='all'?ORDER:el.dataset.cards.split(',');el.innerHTML=ks.map(card).join('')});
@@ -86,4 +86,10 @@ if($('#q1')){
 
 /* reveal */
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});$$('.rv').forEach(function(e){io.observe(e)})}else $$('.rv').forEach(function(e){e.classList.add('in')});
+/* countdown */
+var END=1798754399000;function pad(x){return (x<10?'0':'')+x}
+function tick(){var ms=Math.max(0,END-Date.now()),d=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60,ss=Math.floor(ms/1e3)%60;
+ $$('[data-cd]').forEach(function(e){e.textContent=d+' ימים '+pad(hh)+':'+pad(mm)+':'+pad(ss)});
+ $$('[data-cdbig]').forEach(function(e){e.innerHTML=[[d,'ימים'],[pad(hh),'שעות'],[pad(mm),'דקות'],[pad(ss),'שניות']].map(function(x){return '<span><b>'+x[0]+'</b><small>'+x[1]+'</small></span>'}).join('')})}
+tick();setInterval(tick,1000);
 })();
